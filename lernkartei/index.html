@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" type="image/png" href="../icon.png">
 <title>Lernkartei Bewegung und Sport</title>
-<link rel="stylesheet" href="../design/look.css">
-<link rel="stylesheet" href="kartei.css">
-<script src="../design/look.js"></script>
+<link rel="stylesheet" href="../design/look.css?v=199a89ce">
+<link rel="stylesheet" href="kartei.css?v=bf4c38ab">
+<script src="../design/look.js?v=18b9d32b"></script>
 </head>
 <body class="app">
 <nav class="toolbar"><a class="brand" href="../" aria-label="Startseite"><i data-paul="head"></i><span>Paul, Bärbels Lernbot</span></a><div class="segments"><a href="../lernkartei/" aria-current="page">Kartei</a><a href="../lernskript/">Skript</a><a href="../anleitung/">Hilfe</a></div></nav>
@@ -362,7 +362,17 @@ document.addEventListener('keydown',e=>{
   if(!sess.flip&&(e.key===' '||e.key==='Enter')){e.preventDefault();sess.flip=true;learn(true)}
   else if(sess.flip&&/^[123]$/.test(e.key)){const exam=sess.mode==='exam';const r=exam?{1:'again',2:'ok'}[e.key]:{1:'again',2:'fast',3:'ok'}[e.key];if(r)rate(r)}
 });
-function boot(d){d&&d.view==='station'&&DK[d.k]?station(d.k):home()}
+function boot(d){
+  try{d&&d.view==='station'&&DK[d.k]?station(d.k):home()}
+  catch(e){
+    /* Meist passt eine alte Datei aus dem Zwischenspeicher nicht zur neuen Seite: einmal neu laden, sonst Bescheid geben */
+    console.error(e);let again=false;try{again=!sessionStorage.getItem('neu-geladen');sessionStorage.setItem('neu-geladen','1')}catch(x){}
+    if(again)return location.reload();
+    app.innerHTML='<div class="card res" style="margin-top:24px"><h3>Kleiner Schluckauf</h3><p>Die Kartei konnte nicht starten. Dein Lernstand ist noch da. Versuche es in ein paar Minuten nochmals.</p><button class="btn btn--primary" onclick="location.reload()">Neu laden</button></div>';
+    return;
+  }
+  try{sessionStorage.removeItem('neu-geladen')}catch(e){}
+}
 try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(()=>({view:V.view==='station'?'station':'home',k:V.k||0}))}catch(e){}
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(boot);else boot((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 </script>

@@ -48,7 +48,7 @@ Der farbige Punkt oben rechts öffnet die Farbauswahl: sieben Farbwelten oder ei
 | `lernskript/` | Skript als Webseite und PDF |
 | `design/` | Farben, Leiste, Schrift und Paul, der Langhaardackelbot, für alle Seiten |
 
-Es gibt keinen Build. Jeder Push auf `main` veröffentlicht die Seite über GitHub Pages. Lokal ansehen: `python3 -m http.server` im Projektordner starten und `http://localhost:8000` öffnen.
+Es gibt keinen Build. Nach Änderungen an CSS oder JS vor dem Commit `python3 design/stempeln.py` ausführen, sonst mischen Browser neue Seiten mit alten Dateien aus dem Zwischenspeicher. Jeder Push auf `main` veröffentlicht die Seite über GitHub Pages. Lokal ansehen: `python3 -m http.server` im Projektordner starten und `http://localhost:8000` öffnen.
 
 Neue Karten immer am Ende eines Kapitels anfügen, sonst passt der gespeicherte Lernstand nicht mehr zu den Karten.
 
