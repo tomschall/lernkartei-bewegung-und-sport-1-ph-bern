@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="icon" type="image/png" href="../icon.png">
+<title>So funktioniert die Lernkartei</title>
+<link rel="stylesheet" href="../design/look.css">
+<link rel="stylesheet" href="../lernkartei/kartei.css">
+<script src="../design/look.js"></script>
+<style>
+.wrap:has(.hero){max-width:720px}
+.step{margin-bottom:14px;padding:18px}
+.step h2{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:20px;line-height:1.25;color:var(--ink)}
+.step h2 span{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:linear-gradient(130deg,var(--bright),var(--bright-2));color:var(--on-bright);font-size:18px}
+.step p{margin:0 0 10px}.step>:last-child{margin-bottom:0}
+.rates,.ways{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.rates li{padding:11px 14px;border-radius:16px}.rates b{display:block;font-size:16.5px}
+.rates .r1{background:var(--bad-soft)}.rates .r2{background:var(--warn-soft)}.rates .r3{background:var(--good-soft)}
+.r1 b{color:var(--bad)}.r2 b{color:var(--warn)}.r3 b{color:var(--good)}
+.ways li{padding:11px 14px;border-radius:16px;background:var(--soft)}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px;padding:0;list-style:none;text-align:center;font-size:13px;line-height:1.3;color:var(--mute)}
+.path b{display:block;margin-bottom:5px;padding:9px 2px;border-radius:12px;background:color-mix(in oklab,var(--bright) var(--s),var(--soft));color:var(--ink);font-size:13px}
+#demo .qa{min-height:0;gap:0}#demo .think{padding-top:26px}
+#demo .acts{margin-bottom:0}
+.say{margin:12px 0 0!important;padding:12px 15px;border-radius:16px;background:var(--soft);font-weight:500}
+</style>
+</head>
+<body class="app">
+<nav class="toolbar"><a class="brand" href="../" aria-label="Startseite"><i data-paul="head"></i><span>Paul, Bärbels Lernbot</span></a><div class="segments"><a href="../lernkartei/">Kartei</a><a href="../lernskript/">Skript</a><a href="../anleitung/" aria-current="page">Hilfe</a></div></nav>
+<main class="wrap">
+<header class="hero"><i data-paul></i><div><h1 class="glow-text">So geht die Kartei</h1><p class="speech">Du lernst, ich merke mir den Rest. Probier es gleich mit der Übungskarte aus!</p></div></header>
+
+<section class="card step"><h2><span>1</span>Tippe auf «Loslegen»</h2>
+<p>Die Kartei stellt dir jeden Tag eine kurze Runde zusammen: zuerst Karten, die du wiederholen solltest, dann höchstens 10 neue. Du musst nichts auswählen.</p>
+<p>Ab dem zweiten Mal heisst der Knopf «Heute lernen».</p></section>
+
+<section class="card step"><h2><span>2</span>Frage lesen, antworten, umdrehen</h2>
+<p>Sag die Antwort laut, bevor du umdrehst. Auch wenn du unsicher bist: Genau dieses Überlegen bringt am meisten.</p>
+<div id="demo" aria-live="polite"></div></section>
+
+<section class="card step"><h2><span>3</span>Ehrlich bewerten</h2>
+<p>Nach dem Umdrehen wählst du, wie gut du es wusstest. Davon hängt ab, wann die Karte wiederkommt.</p>
+<ul class="rates">
+<li class="r1"><b>Nochmal</b>Nicht gewusst. Die Karte kommt in derselben Runde gleich wieder.</li>
+<li class="r2"><b>Fast</b>Nur teilweise gewusst. Die Karte kommt morgen wieder.</li>
+<li class="r3"><b>Sitzt</b>Gewusst. Die Karte kommt später wieder, und die Pause wird jedes Mal länger.</li>
+</ul>
+<p>«Nochmal» ist kein Fehler. Es sorgt dafür, dass du die schwierigen Karten öfter siehst.</p></section>
+
+<section class="card step"><h2><span>4</span>So wandert eine Karte nach oben</h2>
+<ul class="path"><li><b style="--s:0%">Neu</b>noch nie gesehen</li><li><b style="--s:30%">Grobform</b>kommt morgen</li><li><b style="--s:60%">Feinform</b>in 3 Tagen</li><li><b style="--s:100%">Sitzt</b>in 7, später 14 Tagen</li></ul>
+<p>Jedes Mal, wenn du bei einer fälligen Karte «Sitzt» tippst, steigt sie eine Stufe. Der Zähler «sitzt» auf der Übersicht bleibt darum am Anfang auf 0. Das ist normal: Er steigt erst, wenn du eine Karte an drei verschiedenen Tagen gewusst hast.</p></section>
+
+<section class="card step"><h2><span>5</span>Was es sonst noch gibt</h2>
+<ul class="ways">
+<li><b>Stationen:</b> Jede Vorlesung ist eine Station. Tippe darauf, wenn du gezielt ein Thema üben willst. «14 fällig» heisst, dass dort 14 Karten zum Lernen bereit sind.</li>
+<li><b>Prüfungssimulation:</b> 20 zufällige Karten aus allen Vorlesungen ausser dem Bonus-Kapitel. Am Schluss siehst du, welches Thema noch Übung braucht.</li>
+<li><b>Paare finden:</b> Ein Spiel gegen die Uhr für zwischendurch. Es verändert deinen Lernstand nicht.</li>
+<li><b>Nachlesen:</b> Auf jeder Antwort steht der passende Abschnitt im Lernskript.</li>
+</ul></section>
+
+<section class="card step"><h2><span>6</span>Zwei Dinge, die du wissen solltest</h2>
+<p><b>Lerne immer auf demselben Gerät.</b> Dein Lernstand wird nur dort gespeichert. iPhone und Mac wissen nichts voneinander.</p>
+<p><b>Lege die Kartei auf den Home-Bildschirm.</b> Öffne sie auf dem iPhone in Safari, tippe auf Teilen und dann auf «Zum Home-Bildschirm». Mach das am besten, bevor du anfängst, und lerne danach immer über dieses Symbol.</p></section>
+
+<a class="btn btn--primary cta" href="../lernkartei/">Alles klar, zur Lernkartei<small>Zehn Minuten am Tag reichen.</small></a>
+</main>
+<script>
+/* Übungskarte: speichert nichts, zeigt nur, was die Knöpfe bewirken */
+const demo=document.getElementById('demo'),C='--c:#0f766e';
+const SAY={again:'<b>Nochmal:</b> In einer echten Runde käme diese Karte nach ein paar anderen gleich wieder.',fast:'<b>Fast:</b> Diese Karte würde ich dir morgen wieder zeigen.',ok:'<b>Sitzt:</b> Bravo! Eine neue Karte kommt zur Kontrolle morgen wieder, danach in 3, 7 und 14 Tagen.'};
+function draw(step,r){
+  const front=`<div class="card qa ${step===0?'lit':''}" style="${C}"><span class="meta"><span>Übungskarte · Frage</span><span class="lv">Neu</span></span><p class="q">Wie heisst der Langhaardackel, der dir beim Lernen hilft?</p><span class="think">Sag die Antwort laut. Dreh die Karte erst dann um.</span></div><div class="acts"><button class="flip" data-go="flip">Karte umdrehen</button></div>`;
+  const back=`<div class="card qa ${step===1?'turn':''}" style="${C}"><span class="meta"><span>Übungskarte · Antwort</span><span class="lv">Neu</span></span><p class="qs">Wie heisst der Langhaardackel, der dir beim Lernen hilft?</p><div class="a"><b>Paul!</b> Er ist klein, dunkel und vergisst keine Karte.</div></div>`+
+   (step===1?`<div class="acts three"><button class="again" data-go="again">Nochmal<small>kommt gleich wieder</small></button><button class="fast" data-go="fast">Fast<small>morgen wieder</small></button><button class="ok" data-go="ok">Sitzt<small>später wieder</small></button></div>`
+   :`<p class="say">${SAY[r]}</p><div class="acts"><button class="flip" data-go="again0">Nochmals ausprobieren</button></div>`);
+  demo.innerHTML=step?back:front;
+}
+demo.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;g==='flip'?draw(1):g==='again0'?draw(0):draw(2,g)});
+draw(0);
+</script>
+</body>
+</html>

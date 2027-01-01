@@ -19,6 +19,10 @@ main{max-width:1032px;margin:0 auto;padding:0 16px 56px}
 .door header small{font-size:14px;color:var(--mute)}
 .door div{padding:16px 18px 18px}
 .door p{margin:0 0 16px}
+.guide{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px 18px;color:inherit;text-decoration:none}
+.guide b,.guide small{display:block}.guide b{font-size:17px;letter-spacing:-.01em}.guide small{font-size:14px;color:var(--mute)}
+.guide .qm{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:15px;background:var(--warn-soft);color:var(--warn);font-size:24px;font-weight:800}
+.guide .go{margin-left:auto;font-size:26px;color:var(--accent)}
 .tips{margin-top:14px}
 .tips summary{padding:16px 18px;font-weight:650;cursor:pointer}
 .tips ul{margin:0;padding:0 20px 18px 38px}.tips li{margin-bottom:8px}
@@ -29,13 +33,14 @@ main{max-width:1032px;margin:0 auto;padding:0 16px 56px}
 </style>
 </head>
 <body class="app">
-<nav class="toolbar"><a class="brand" href="./" aria-label="Startseite"><i data-bot></i><span>Bärbels Lernbot</span></a><div class="segments"><a href="lernkartei/">Kartei</a><a href="lernskript/">Skript</a></div></nav>
+<nav class="toolbar"><a class="brand" href="./" aria-label="Startseite"><i data-paul="head"></i><span>Paul, Bärbels Lernbot</span></a><div class="segments"><a href="lernkartei/">Kartei</a><a href="lernskript/">Skript</a><a href="anleitung/">Hilfe</a></div></nav>
 <main>
-<header class="hero"><i data-bot></i><div><h1 class="glow-text" id="hi">Hallo, Bärbel!</h1><p class="speech">Womit möchtest du heute lernen? Zehn Minuten Kartei zählen auch.</p></div></header>
+<header class="hero"><i data-paul></i><div><h1 class="glow-text" id="hi">Hallo, Bärbel!</h1><p class="speech">Wuff, ich bin Paul! Neu hier? Dann schau zuerst kurz in meine Anleitung.</p></div></header>
 <div class="doors">
 <a class="card card--alive door appear" href="lernkartei/"><header><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span><h2>Lernkartei</h2><small>Kurz und jeden Tag</small></span></header><div><p>Karten umdrehen, Paare finden und die Prüfung simulieren. Was noch nicht sitzt, kommt von selbst wieder.</p><span class="btn btn--primary">Karten lernen</span></div></a>
 <a class="card card--alive door appear" href="lernskript/"><header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2z"/></svg><span><h2>Lernskript</h2><small>Zum Verstehen und Nachschlagen</small></span></header><div><p>Alle Vorlesungen in Klartext erklärt, mit Merkhilfen, Beispielen aus der Turnhalle und Selbsttests.</p><span class="btn">Skript lesen</span></div></a>
 </div>
+<a class="card card--alive guide" href="anleitung/"><span class="qm">?</span><span><b>So funktioniert die Lernkartei</b><small>Kurze Anleitung mit einer Karte zum Ausprobieren</small></span><span class="go" aria-hidden="true">›</span></a>
 <details class="card tips"><summary>Tipps für iPhone und Mac</summary><ul>
 <li><b>iPhone:</b> Öffne die Lernkartei in Safari und wähle Teilen, dann «Zum Home-Bildschirm». Lerne danach immer über dieses Symbol.</li>
 <li><b>Mac:</b> In Safari findest du unter Ablage den Punkt «Zum Dock hinzufügen».</li>
@@ -44,6 +49,7 @@ main{max-width:1032px;margin:0 auto;padding:0 16px 56px}
 </ul></details>
 <a class="btn pdf" href="lernskript/aha-lernskript.pdf" target="_blank" rel="noopener">Skript als PDF zum Drucken</a>
 </main>
-<script>document.getElementById('hi').textContent=greeting()</script>
+<script>document.getElementById('hi').textContent=greeting();
+try{if(Object.keys(JSON.parse(localStorage.getItem('lernkartei-bs1-v1')).p).length)document.querySelector('.speech').textContent='Schön, dass du wieder da bist! Zehn Minuten Kartei, und ich bin stolz auf dich.'}catch(e){}</script>
 </body>
 </html>

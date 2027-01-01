@@ -5,6 +5,7 @@ Lernkartei und Lernskript zum Modul «Bewegung und Sport 1» der PHBern. Läuft 
 **[Lernmaterial öffnen](https://tomschall.github.io/lernkartei-bewegung-und-sport-1-ph-bern/)**
 
 - [Lernkartei](https://tomschall.github.io/lernkartei-bewegung-und-sport-1-ph-bern/lernkartei/): Karten mit Wiederholsystem, Paare finden, Prüfungssimulation
+- [Anleitung](https://tomschall.github.io/lernkartei-bewegung-und-sport-1-ph-bern/anleitung/): so funktioniert die Kartei, mit einer Karte zum Ausprobieren
 - [Lernskript](https://tomschall.github.io/lernkartei-bewegung-und-sport-1-ph-bern/lernskript/): alle Vorlesungen in Klartext, mit Merkhilfen und Selbsttests
 - [Lernskript als PDF](https://tomschall.github.io/lernkartei-bewegung-und-sport-1-ph-bern/lernskript/aha-lernskript.pdf) zum Drucken
 
@@ -35,7 +36,7 @@ Der Lernstand liegt nur im Browser des Geräts. iPhone und Mac gleichen sich nic
 
 ### Farben
 
-Der farbige Punkt oben rechts öffnet die Farbauswahl: sieben Farbwelten oder eine eigene Farbe, hell, dunkel oder automatisch, mit kräftigem oder ruhigem Hintergrund. Die Wahl gilt für alle Seiten. Das Papier im Lernskript bleibt immer hell.
+Der farbige Punkt oben rechts öffnet die Farbauswahl: sieben Farbwelten oder eine eigene Farbe, hell, dunkel oder automatisch, mit kräftigem oder ruhigem Hintergrund. Voreingestellt ist Lagune in Hell. Die Wahl gilt für alle Seiten. Das Papier im Lernskript bleibt immer hell.
 
 ## Aufbau
 
@@ -43,8 +44,9 @@ Der farbige Punkt oben rechts öffnet die Farbauswahl: sieben Farbwelten oder ei
 | --- | --- |
 | `index.html` | Startseite |
 | `lernkartei/` | Kartei mit allen Karten in `index.html` |
+| `anleitung/` | Anleitung zur Kartei |
 | `lernskript/` | Skript als Webseite und PDF |
-| `design/` | Farben, Leiste, Bot und Schrift für alle Seiten |
+| `design/` | Farben, Leiste, Schrift und Paul, der Langhaardackelbot, für alle Seiten |
 
 Es gibt keinen Build. Jeder Push auf `main` veröffentlicht die Seite über GitHub Pages. Lokal ansehen: `python3 -m http.server` im Projektordner starten und `http://localhost:8000` öffnen.
 

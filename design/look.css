@@ -60,25 +60,28 @@ body.app{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-u
 .lit::after{content:'';position:absolute;inset:-2px;padding:2px;border-radius:inherit;background:conic-gradient(from var(--turn),var(--line) 0 50%,var(--bright-2) 72%,var(--bright) 90%,var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;animation:turn 4s linear infinite}
 @keyframes turn{to{--turn:360deg}}
 
-/* Begrüssung mit Bot und Sprechblase */
+/* Begrüssung mit Paul und Sprechblase */
 .hero{display:flex;align-items:flex-end;gap:14px;padding:26px 0 20px}
-.hero .bot-svg{width:84px;flex:none}
+.hero .paul-svg{width:112px;flex:none}
 .hero h1{margin:0 0 8px;padding-bottom:2px;font-size:32px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
 .speech{position:relative;margin:0;max-width:440px;padding:10px 15px;border:1px solid var(--line);border-radius:18px 18px 18px 5px;background:var(--card);box-shadow:var(--shadow);font-size:14.5px;font-weight:500}
 .speech::before{content:'';position:absolute;bottom:12px;left:-7px;width:12px;height:12px;border:solid var(--line);border-width:0 0 1px 1px;background:var(--card);transform:rotate(45deg)}
-.bot-svg{display:block;--bot:oklch(.75 min(.085,var(--chr)) var(--hue2));--bot-deep:oklch(.62 min(.09,var(--chr)) var(--hue2))}
-.bot{animation:bob 2.4s steps(2,jump-none) infinite alternate}
-.bot .antenna{animation:signal 2s steps(1) infinite}.bot .eyes{animation:blink 5s steps(1) infinite}.bot .arm{animation:wave 8s steps(1) infinite}
-@keyframes bob{to{transform:translateY(-1px)}}
+.paul-svg{display:block;overflow:visible;--fur:#4a332b;--fur-deep:#2e1f1b;--fur-light:#6b4a3c;--collar:oklch(.75 max(.1,var(--chr)) var(--hue))}
+/* Dunkles Fell auf dunklem Grund: etwas heller, sonst verschwindet Paul */
+[data-mode=dark] .paul-svg{--fur:#6d4c40;--fur-deep:#4b332b;--fur-light:#916a58}
+.paul-svg .nod{animation:nod 2.4s steps(2,jump-none) infinite alternate}
+.paul-svg .tail{transform-origin:7px 10px;animation:wag .7s steps(2,jump-none) infinite alternate}
+.paul-svg .antenna{animation:signal 2s steps(1) infinite}.paul-svg .eyes{animation:blink 5s steps(1) infinite}
+@keyframes nod{from{transform:translateY(-1px)}}
+@keyframes wag{to{transform:rotate(14deg)}}
 @keyframes signal{50%{opacity:.35}}
 @keyframes blink{94%{opacity:0}}
-@keyframes wave{0%,20%,40%{transform:none}10%,30%{transform:translate(1px,-1px)}}
 
 /* Leiste oben: Startseite, Kartei, Skript, Farben */
 .toolbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;margin:0;padding:8px max(12px,calc(50vw - 500px));border-bottom:1px solid var(--line);background:color-mix(in oklab,var(--card) 96%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);font:600 15px/1.2 Inter,system-ui,sans-serif}
 .toolbar a{color:inherit;text-decoration:none}
 .toolbar .brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-height:44px;min-width:44px;font-weight:750;letter-spacing:-.02em}
-.toolbar .brand .bot-svg{width:34px}
+.toolbar .brand .paul-svg{width:42px;overflow:hidden}
 .segments{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--soft)}
 .segments>*{display:flex;flex:1;align-items:center;justify-content:center;min-height:38px;padding:0 13px;border:0;border-radius:12px;background:none;color:var(--mute);font:inherit;font-size:14px;cursor:pointer}
 .segments>:is([aria-current],[aria-pressed=true]){background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
@@ -96,7 +99,8 @@ body.app{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-u
 .swatches .own:not([data-look]) i{background:linear-gradient(100deg,#f58,#fb4,#5c8,#4ae,#a6f)}
 .swatches input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .swatches .own:focus-within i{outline:2px solid var(--accent);outline-offset:3px}
-@media (max-width:480px){.toolbar .brand span{display:none}}
-@media (min-width:700px){.hero{padding:40px 0 26px;gap:20px}.hero .bot-svg{width:116px}.hero h1{font-size:42px}.speech{font-size:16px}}
+@media (max-width:480px){.toolbar .brand span{display:none}.hero{gap:12px}.hero h1{font-size:28px}}
+@media (max-width:360px){.toolbar{gap:4px}.segments>*{padding:0 9px}}
+@media (min-width:700px){.hero{padding:40px 0 26px;gap:20px}.hero .paul-svg{width:190px}.hero h1{font-size:42px}.speech{font-size:16px}}
 @media print{.toolbar,.to-toc{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
