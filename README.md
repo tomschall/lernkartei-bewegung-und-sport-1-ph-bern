@@ -36,7 +36,7 @@ Der Lernstand liegt nur im Browser des Geräts. iPhone und Mac gleichen sich nic
 
 ### Farben
 
-Der farbige Punkt oben rechts öffnet die Farbauswahl: sieben Farbwelten oder eine eigene Farbe, hell, dunkel oder automatisch, mit kräftigem oder ruhigem Hintergrund. Voreingestellt ist Lagune in Hell. Die Wahl gilt für alle Seiten. Das Papier im Lernskript bleibt immer hell.
+Der farbige Punkt oben rechts öffnet die Farbauswahl: sieben Farbwelten oder eine eigene Farbe, hell, dunkel oder automatisch, mit kräftigem oder ruhigem Hintergrund. Voreingestellt ist Lagune, hell oder dunkel wie das Gerät. Die Wahl gilt für alle Seiten. Das Papier im Lernskript bleibt immer hell.
 
 ## Aufbau
 

@@ -3,7 +3,7 @@
 const NAME='Bärbel';
 const KEY='lernmaterial-look',root=document.documentElement,sys=matchMedia('(prefers-color-scheme: dark)');
 const LOOKS={lagune:'Lagune',neon:'Neon',sonne:'Sonne',himmel:'Himmel',wiese:'Wiese',beere:'Beere',flieder:'Flieder'};
-let L={color:'lagune',mode:'light',ground:'vivid',own:null};
+let L={color:'lagune',mode:'auto',ground:'vivid',own:null};
 function read(){try{const x=JSON.parse(localStorage.getItem(KEY))||{};
   if(/^#[0-9a-f]{6}$/i.test(x.own))L.own=x.own;
   if(Object.hasOwn(LOOKS,x.color)||x.color==='eigen'&&L.own)L.color=x.color;
