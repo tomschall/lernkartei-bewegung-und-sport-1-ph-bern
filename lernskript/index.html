@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bewegung und Sport 1 - Aha-Lernskript</title><style>@page { size: A4; margin: 15mm 15mm 17mm 15mm; }
+<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" type="image/png" href="../icon.png"><title>Bewegung und Sport 1 - Aha-Lernskript</title><style>@page { size: A4; margin: 15mm 15mm 17mm 15mm; }
 * { box-sizing: border-box; }
 html { font-family: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 10.3pt; line-height: 1.43; color: #1f2937; }
 body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -178,14 +178,23 @@ th .plus { background: transparent; }
   .flow .ar { transform: rotate(90deg); flex-basis: 16pt; }
   .stairs { flex-direction: column; align-items: stretch; }
   .stairs .s { min-height: 0 !important; border-radius: 6pt; }
-  .gloss, .sol { columns: 1; }
+  .gloss, .sol, .toc { columns: 1; }
   .chh .num { width: 44pt; font-size: 30pt; }
   h1 { font-size: 19pt; }
   .pyr .lv { width: 100% !important; }
   .tl { margin-left: 8pt; } .tl .yr { position: static; display: block; text-align: left; width: auto; }
   .bars .r { grid-template-columns: 84pt 1fr; } .bars .r .b { max-width: 55%; }
 }
-</style></head><body><div class="cover">
+
+/* Navigation nur am Bildschirm, nicht im Druck */
+.webnav { display: none; }
+@media screen {
+  html { scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
+  .webnav { display: flex; justify-content: space-between; gap: 8px; position: sticky; top: 0; z-index: 10; margin: 0 -22px; padding: 6px 14px; background: #0f172a; font-size: 15px; font-weight: 600; }
+  .webnav a { color: #fff; padding: 9px 8px; }
+}
+@media screen and (max-width: 700px) { .webnav { margin: 0 -14px; padding: 4px 8px; } }
+</style></head><body><nav class="webnav"><a href="../">‹ Start</a><a href="#inhalt">Inhalt</a><a href="../lernkartei/">Lernkartei ›</a></nav><div class="cover">
   <div>
     <div class="tag">PHBern · IPS · Bewegung und Sport 1</div>
     <h1>Das <span>Aha</span>-Lernskript</h1>
@@ -231,7 +240,7 @@ th .plus { background: transparent; }
     </div>
   </div>
 
-  <h2>Inhalt</h2>
+  <h2 id="inhalt">Inhalt</h2>
   <div class="toc"><a class="e" href="#faden"><span class="tn" style="background:#0f172a">→</span><span class="tt"><b>Der rote Faden</b><small>Wie die zehn Vorlesungen zusammenhängen</small></span></a><a class="e" href="#k1"><span class="tn" style="background:#c2410c">1</span><span class="tt"><b>Mehrperspektivischer Unterricht</b><small>Geschichte, Doppelauftrag, Lehrplan 21, Perspektiven</small></span></a><a class="e" href="#k2"><span class="tn" style="background:#0f766e">2</span><span class="tt"><b>Motorische Entwicklung</b><small>Bewegungsdrang, Fähigkeiten und Fertigkeiten</small></span></a><a class="e" href="#k3"><span class="tn" style="background:#6d28d9">3</span><span class="tt"><b>Motorisches Lernen</b><small>Regelkreis, drei Stadien, Sanduhr, Lernhilfen</small></span></a><a class="e" href="#k4"><span class="tn" style="background:#b45309">4</span><span class="tt"><b>Spielen lernen</b><small>GAG-Methode, kleine Teams, Völkerball-Frage</small></span></a><a class="e" href="#k5"><span class="tn" style="background:#9d174d">5</span><span class="tt"><b>Gestalten und Persönlichkeit</b><small>Bonus, nicht aus deinen Folien</small></span></a><a class="e" href="#k6"><span class="tn" style="background:#1d4ed8">6</span><span class="tt"><b>Differenzieren und Individualisieren</b><small>Heterogenität, Klassenführung, Inklusion</small></span></a><a class="e" href="#k7"><span class="tn" style="background:#047857">7</span><span class="tt"><b>Kompetenzen aufbauen</b><small>Wissen, Können, Wollen; der Fall Mia</small></span></a><a class="e" href="#k8"><span class="tn" style="background:#be123c">8</span><span class="tt"><b>Planungsebenen</b><small>Jahr, Unterrichtsvorhaben, Lektion</small></span></a><a class="e" href="#k9"><span class="tn" style="background:#4d7c0f">9</span><span class="tt"><b>Bewegung und Gesundheit</b><small>Unterrichtsqualität, Bewegte Schule</small></span></a><a class="e" href="#k10"><span class="tn" style="background:#0369a1">10</span><span class="tt"><b>Schwimmunterricht</b><small>WSC, Kompetenzmodell, Vorgaben</small></span></a><a class="e" href="#quer"><span class="tn" style="background:#0f172a">∞</span><span class="tt"><b>Querverbindungen</b><small>Drei Muster, die alles zusammenhalten</small></span></a><a class="e" href="#spick"><span class="tn" style="background:#0f172a">#</span><span class="tt"><b>Spickzettel</b><small>Die Zahlenleiter zum Abdecken und Abfragen</small></span></a><a class="e" href="#loes"><span class="tn" style="background:#0f172a">✓</span><span class="tt"><b>Lösungen</b><small>Antworten zu allen «Check dich»</small></span></a><a class="e" href="#gloss"><span class="tn" style="background:#0f172a">A</span><span class="tt"><b>Glossar</b><small>Fachbegriffe kurz erklärt</small></span></a><a class="e" href="#quellen"><span class="tn" style="background:#0f172a">§</span><span class="tt"><b>Quellen</b><small>Folien und Recherche</small></span></a></div>
 </section>
 
