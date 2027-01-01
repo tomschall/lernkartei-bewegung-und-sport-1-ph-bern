@@ -1,5 +1,6 @@
 /* Farbwelt, Hell/Dunkel und Hintergrund. Läuft im <head>, damit nichts in der falschen Farbe aufblitzt. */
 (()=>{
+const NAME='Bärbel';
 const KEY='lernmaterial-look',root=document.documentElement,sys=matchMedia('(prefers-color-scheme: dark)');
 const LOOKS={neon:'Neon',sonne:'Sonne',himmel:'Himmel',lagune:'Lagune',wiese:'Wiese',beere:'Beere',flieder:'Flieder'};
 let L={color:'neon',mode:'auto',ground:'vivid',own:null};
@@ -33,7 +34,7 @@ const set=x=>{Object.assign(L,x);try{localStorage.setItem(KEY,JSON.stringify(L))
 const COLORS={b:'var(--bot)',B:'var(--bot-deep)',k:'#1f2a47',i:'#8ff5e6',a:'#f2603c'};
 const pixels=(rows,x,y,cls)=>`<g class="${cls||''}">`+rows.flatMap((r,l)=>[...r.matchAll(/([^.])\1*/g)].map(m=>`<rect x="${x+m.index}" y="${y+l}" width="${m[0].length}" height="1" fill="${COLORS[m[1]]}"/>`)).join('')+'</g>';
 window.botSvg=()=>`<svg class="bot-svg" viewBox="0 -1 11 13" shape-rendering="crispEdges" aria-hidden="true"><g class="bot">`+pixels(['a','B'],4,0,'antenna')+pixels(['.bbbbbbb.','.bkkkkkb.','.bkkkkkb.','.bkkkkkb.','.bkkkkkb.','.bbbbbbb.','..BbbbB..','.bBbabB..','..BbbbB..','...B.B...'],0,2)+pixels(['i.i','i.i'],3,3,'eyes')+pixels(['.i.'],3,6)+pixels(['..b','.b.','b..'],7,7,'arm')+'</g></svg>';
-window.greeting=()=>{const h=new Date().getHours();return h<5?'Noch wach?':h<11?'Guten Morgen!':h<18?'Hallo!':'Guten Abend!'};
+window.greeting=()=>{const h=new Date().getHours();return h<5?`Noch wach, ${NAME}?`:(h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend')+`, ${NAME}!`};
 
 read();show();
 sys.addEventListener('change',show);

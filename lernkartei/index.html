@@ -15,7 +15,7 @@
 <script src="../design/look.js"></script>
 </head>
 <body class="app">
-<nav class="toolbar"><a class="brand" href="../" aria-label="Startseite"><i data-bot></i><span>Bewegung und Sport 1</span></a><div class="segments"><a href="../lernkartei/" aria-current="page">Kartei</a><a href="../lernskript/">Skript</a></div></nav>
+<nav class="toolbar"><a class="brand" href="../" aria-label="Startseite"><i data-bot></i><span>Bärbels Lernbot</span></a><div class="segments"><a href="../lernkartei/" aria-current="page">Kartei</a><a href="../lernskript/">Skript</a></div></nav>
 <main class="wrap" id="app" aria-live="polite">
   <header class="top"><h1>Lernkartei<small>Bewegung und Sport 1 · PHBern</small></h1></header>
   <p class="hint">Die Karten werden geladen …</p>
@@ -300,7 +300,7 @@ function result(){
     extra=`<h3>${pct} % gewusst</h3><p>${r.ok} von ${n} Karten. ${pct>=80?'Das ist prüfungsreif.':pct>=60?'Solide, mit ein paar Lücken.':'Da ist noch Luft. Die Karten, die du nicht wusstest, sind ab sofort wieder fällig.'}</p>${rows}`+
       (weak?`<div class="acts" style="margin-top:14px"><button style="background:${DK[weak].c}" data-act="station" data-k="${weak}">Schwächste Station üben: ${DK[weak].t}</button></div>`:'');
   }else{
-    extra=`<h3>Runde geschafft</h3><p>${n} ${n===1?'Karte':'Karten'} bearbeitet. ${r.again?'Was nicht sass, hast du in dieser Runde schon wiederholt.':'Alles beim ersten Mal gewusst oder fast gewusst.'}</p>
+    extra=`<h3>Bravo, Bärbel!</h3><p>${n} ${n===1?'Karte':'Karten'} bearbeitet. ${r.again?'Was nicht sass, hast du in dieser Runde schon wiederholt.':'Alles beim ersten Mal gewusst oder fast gewusst.'}</p>
     <div class="tally"><div><b style="color:var(--good)">${r.ok}</b><span>Sitzt</span></div><div><b style="color:var(--warn)">${r.fast}</b><span>Fast</span></div><div><b style="color:var(--bad)">${r.again}</b><span>Nochmal</span></div></div>
     <p style="margin:0">Serie: <b>${streakNow()} ${streakNow()===1?'Tag':'Tage'}</b> in Folge gelernt.</p>`;
   }
