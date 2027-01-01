@@ -7,149 +7,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lernkartei">
-<meta name="theme-color" content="#e8efe9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1815" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" type="image/png" href="../icon.png">
 <title>Lernkartei Bewegung und Sport</title>
-<script>
-/* Theme vor dem ersten Zeichnen setzen, sonst blitzt es kurz in der falschen Farbe auf. Ohne eigene Wahl gilt die Systemeinstellung. */
-const THEME_KEY='lernkartei-theme',sysDark=matchMedia('(prefers-color-scheme: dark)');
-let theme=null;try{const t=localStorage.getItem(THEME_KEY);if(t==='dark'||t==='light')theme=t}catch(e){}
-const isDark=()=>theme?theme==='dark':sysDark.matches;
-function applyTheme(){
-  const r=document.documentElement;if(theme)r.dataset.theme=theme;else delete r.dataset.theme;
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=(theme?theme==='dark':m.media.includes('dark'))?'#0e1815':'#e8efe9'});
-  const b=document.querySelector('[data-act="theme"]');if(b)b.textContent=themeLabel();
-}
-const themeLabel=()=>isDark()?'☀\uFE0E Hell':'☾\uFE0E Dunkel';
-function toggleTheme(){theme=isDark()?'light':'dark';try{localStorage.setItem(THEME_KEY,theme)}catch(e){}applyTheme()}
-applyTheme();sysDark.addEventListener('change',applyTheme);
-</script>
-<meta name="claude:search" content="Digitale Lernkartei zum Modul Bewegung und Sport 1 der PHBern mit rund 140 Karteikarten zu zehn Vorlesungen. Man dreht Karten um, bewertet sich selbst und ein Wiederholsystem zeigt fällige Karten wieder an. Dazu gibt es ein Zuordnungsspiel mit Begriffspaaren und eine Prüfungssimulation. Gestaltet wie ein Turnhallenboden mit farbigen Spielfeldlinien; auch Flashcards, Karteikasten oder Leitner-System genannt.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<style>
-/* Plan: Turnhallenboden mit farbigen Spielfeldlinien. Eine Spalte fürs Handy, Anzeigetafel oben, Stationen darunter, die Karte als einziges lautes Element. */
-:root{--floor:#e8efe9;--paper:#ffffff;--ink:#13221d;--muted:#55665f;--line:#cdd8d1;--accent:#1747c9;--onaccent:#ffffff;--tape:#f2b90c;--good:#1b7f47;--warn:#b86a00;--bad:#b83227;--soft:#dfe8e2;
- --display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--body:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--floor:#0e1815;--paper:#17241f;--ink:#e9f0eb;--muted:#9db0a7;--line:#2b3d35;--accent:#86a6ff;--onaccent:#0b1430;--tape:#f2b90c;--good:#5fcf8f;--warn:#f0a542;--bad:#ff8a7d;--soft:#1f2f29;color-scheme:dark}}
-:root[data-theme="dark"]{--floor:#0e1815;--paper:#17241f;--ink:#e9f0eb;--muted:#9db0a7;--line:#2b3d35;--accent:#86a6ff;--onaccent:#0b1430;--tape:#f2b90c;--good:#5fcf8f;--warn:#f0a542;--bad:#ff8a7d;--soft:#1f2f29;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--floor);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="../design/look.css">
+<link rel="stylesheet" href="kartei.css">
+<script src="../design/look.js"></script>
 </head>
-<body>
-
-<style>
-.wrap{max-width:680px;margin:0 auto;padding:0 16px 56px}
-.court{display:block;width:100%;height:64px;margin-bottom:-6px}
-.top{position:relative;padding:14px 0 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.top h1{min-width:0;flex:1;overflow-wrap:anywhere;font-family:var(--display);font-weight:700;font-size:38px;line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin:0;text-wrap:balance}
-.top h1 small{display:block;font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:.02em;text-transform:none;color:var(--muted);margin-top:8px}
-.back{flex:none;margin-top:2px;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;white-space:nowrap}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
-.board div{background:var(--ink);color:var(--floor);border-radius:10px;padding:10px 10px 8px;min-width:0}
-/* Im dunklen Theme wäre die umgekehrte Tafel weiss mit gelben Zahlen */
-:root[data-theme="dark"] .board div{background:var(--soft);color:var(--ink)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .board div{background:var(--soft);color:var(--ink)}}
-.board b{display:block;font-family:var(--display);font-size:40px;line-height:1;font-variant-numeric:tabular-nums;color:var(--tape)}
-.board span{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;opacity:.85}
-.cta{display:block;width:100%;border:none;border-radius:14px;background:var(--accent);color:var(--onaccent);padding:16px 18px;text-align:left;font-weight:600;font-size:19px}
-.cta small{display:block;font-weight:400;font-size:14.5px;opacity:.9;margin-top:2px}
-.cta[disabled]{background:var(--soft);color:var(--muted);cursor:default}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.sec{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:13px 14px;text-align:left;font-weight:600;font-size:16.5px;min-width:0}
-.sec small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:2px}
-h2{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.03em;text-transform:uppercase;margin:26px 0 4px}
-.hint{color:var(--muted);font-size:14.5px;margin:0 0 10px}
-.stations{display:flex;flex-direction:column;gap:8px}
-.st{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 12px;text-align:left;width:100%}
-.st .n{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-size:26px;color:#fff;background:var(--c)}
-.st .t{font-weight:600;font-size:16.5px;min-width:0}
-.st .t em{font-style:normal;font-weight:400;color:var(--muted);font-size:13px;display:block}
-.bar{display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--soft);margin-top:6px;gap:2px}
-.bar i{display:block;background:var(--c)}
-.bar i.l1{opacity:.35}.bar i.l2{opacity:.65}.bar i.l3{opacity:1}
-.due{font-size:13px;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--soft);color:var(--muted);white-space:nowrap}
-.due.on{background:var(--tape);color:#221a00}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:10px 0 0}
-.legend span::before{content:'';display:inline-block;width:18px;height:7px;border-radius:4px;background:var(--ink);margin-right:6px;vertical-align:1px}
-.legend .l0::before{background:var(--soft);border:1px solid var(--line)}.legend .l1::before{opacity:.35}.legend .l2::before{opacity:.65}
-.foot{margin-top:28px;font-size:13.5px;color:var(--muted)}
-.foot button{border:none;background:none;text-decoration:underline;padding:0;color:var(--muted);font-size:13.5px}
-.confirm{border:1.5px solid var(--bad);border-radius:12px;padding:12px;margin-top:10px;background:var(--paper);color:var(--ink)}
-.confirm div{display:flex;gap:8px;margin-top:10px}
-.confirm button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);font-weight:600}
-.confirm button.danger{border-color:var(--bad);color:var(--bad)}
-</style>
-<style>
-.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-weight:600;margin:2px 0 12px}
-.prog .track{flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
-.prog .track i{display:block;height:100%;background:var(--tape);width:0;transition:width .25s}
-.card{position:relative;background:var(--paper);border:1.5px solid var(--line);border-top:8px solid var(--c);border-radius:16px;padding:18px 18px 20px;min-height:300px;display:flex;flex-direction:column;box-shadow:0 10px 24px -18px rgba(0,0,0,.45);width:100%;text-align:left}
-.card.turn{animation:turn .32s ease}
-@keyframes turn{0%{transform:rotateX(0)}50%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}
-.meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:12px}
-.meta .lv{color:var(--c)}
-:root[data-theme="dark"] .meta .lv{color:color-mix(in srgb,var(--c) 45%,#fff)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .meta .lv{color:color-mix(in srgb,var(--c) 45%,#fff)}}
-.q{font-size:22px;line-height:1.28;font-weight:600;text-wrap:balance;margin:0}
-.think{margin-top:auto;padding-top:22px;color:var(--muted);font-size:14.5px}
-.a{font-size:17.5px;margin:0}
-.a ul{margin:0;padding-left:20px}.a li{margin-bottom:5px}
-.qs{font-size:14px;color:var(--muted);margin:0 0 10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
-.mn{margin-top:14px;background:var(--soft);border-left:5px solid var(--tape);border-radius:8px;padding:9px 12px;font-size:15.5px}
-.mn b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.ref{margin-top:auto;padding-top:14px;font-size:13px;color:var(--muted)}
-.acts{display:grid;gap:8px;margin-top:12px}
-.acts.stick{position:sticky;bottom:10px;z-index:2;padding:8px;margin-left:-8px;margin-right:-8px;border-radius:20px;background:color-mix(in srgb,var(--floor) 86%,transparent);backdrop-filter:blur(6px)}
-.acts.three{grid-template-columns:repeat(3,1fr)}.acts.two{grid-template-columns:1fr 1fr}
-.acts button{border:none;border-radius:14px;padding:14px 8px;font-weight:600;font-size:17px;color:#fff;min-width:0}
-.acts button small{display:block;font-weight:400;font-size:12.5px;opacity:.92}
-.flip{background:var(--ink);color:var(--floor)!important}
-.again{background:#b83227}.fast{background:#a86200}.ok{background:#1b7f47}
-.keys{text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px}
-@media (max-width:560px){.keys{display:none}}
-.res{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px}
-.res h3{font-family:var(--display);font-size:34px;line-height:1;text-transform:uppercase;margin:0 0 6px}
-.res p{margin:0 0 12px}
-.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.tally div{border-radius:10px;padding:10px;background:var(--soft);min-width:0}
-.tally b{display:block;font-family:var(--display);font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
-.tally span{font-size:12.5px;color:var(--muted);font-weight:600}
-.chap{display:grid;grid-template-columns:26px 1fr 52px;gap:10px;align-items:center;font-size:14.5px;margin-bottom:6px}
-.chap .n{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#fff;background:var(--c);font-family:var(--display);font-size:16px}
-.chap .tr{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.chap .tr i{display:block;height:100%;background:var(--c)}
-.chap .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
-</style>
-<style>
-.mhead{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--muted);font-size:14.5px;margin:2px 0 10px}
-.mhead b{font-family:var(--display);font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
-.pairs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:8px}
-.pairs .col{display:flex;flex-direction:column;gap:8px}
-.tile{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 10px;min-height:64px;text-align:left;font-size:15px;line-height:1.25;display:flex;align-items:center;overflow-wrap:anywhere;hyphens:auto}
-.tile.term{font-weight:600}
-.tile.sel{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
-.tile.done{background:var(--soft);border-color:var(--good);color:var(--muted);cursor:default}
-.tile.done::after{content:'✓';margin-left:auto;padding-left:6px;color:var(--good);font-weight:700}
-.tile.no{animation:shake .3s;border-color:var(--bad)}
-@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-</style>
-
-<svg class="court" viewBox="0 0 680 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-  <path d="M-10 46 H700" stroke="#1747c9" stroke-width="5" fill="none"/>
-  <path d="M120 -10 V46" stroke="#f2b90c" stroke-width="5" fill="none"/>
-  <path d="M-10 18 H700" stroke="#b83227" stroke-width="3" fill="none" opacity=".85"/>
-  <path d="M400 46 A70 70 0 0 1 540 46" stroke="#1b7f47" stroke-width="4" fill="none"/>
-  <path d="M590 -10 V46" stroke="#ffffff" stroke-width="4" fill="none" opacity=".8"/>
-  <path d="M190 46 A46 46 0 0 1 282 46" stroke="#f2b90c" stroke-width="3" fill="none" opacity=".9"/>
-</svg>
-
+<body class="app">
+<nav class="toolbar"><a class="brand" href="../" aria-label="Startseite"><i data-bot></i><span>Bewegung und Sport 1</span></a><div class="segments"><a href="../lernkartei/" aria-current="page">Kartei</a><a href="../lernskript/">Skript</a></div></nav>
 <main class="wrap" id="app" aria-live="polite">
   <header class="top"><h1>Lernkartei<small>Bewegung und Sport 1 · PHBern</small></h1></header>
   <p class="hint">Die Karten werden geladen …</p>
@@ -350,7 +216,7 @@ function touchStreak(){const t=today();if(S.last===t)return;S.streak=S.last===t-
 /* ---------- Ansichten ---------- */
 const app=document.getElementById('app');
 let V={view:'home'},sess=null,game=null,timer=null;
-const head=(title,sub,back)=>`<header class="top"><h1>${title}<small>${sub}</small></h1>${back?'<button class="back" data-act="home">‹ Übersicht</button>':`<button class="back" data-act="theme">${themeLabel()}</button>`}</header>`;
+const head=(title,sub,back)=>`<header class="top"><h1>${title}<small>${sub}</small></h1>${back?'<button class="btn back" data-act="home">‹ Übersicht</button>':''}</header>`;
 
 const NEWMAX=10;
 const newToday=()=>S.nd&&S.nd.d===today()?S.nd.n:0;
@@ -369,24 +235,26 @@ function home(){
     const cs=CARDS.filter(c=>c.k===d.k),n=cs.length,cnt=[0,0,0,0];cs.forEach(c=>cnt[lvl(c.id)]++);
     const due=cs.filter(c=>isDue(c.id)).length;
     const seg=[3,2,1].map(l=>cnt[l]?`<i class="l${l}" style="width:${cnt[l]/n*100}%"></i>`:'').join('');
-    return `<button class="st" style="--c:${d.c}" data-act="station" data-k="${d.k}"><span class="n">${d.k}</span><span class="t">${d.t}<em>${n} Karten · ${d.s}</em><span class="bar">${seg}</span></span><span class="due ${due?'on':''}">${due?due+' fällig':'erledigt'}</span></button>`}).join('');
-  app.innerHTML=head('Lernkartei','Bewegung und Sport 1 · PHBern')+
-  `<div class="board"><div><b>${q.length}</b><span>Heute dran</span></div><div><b>${streakNow()}</b><span>Tage Serie</span></div><div><b>${sitzt}<span style="font-size:18px;letter-spacing:0;opacity:.7"> / ${main.length}</span></b><span>Sitzt</span></div></div>
-  <button class="cta" data-act="today" ${q.length?'':'disabled'}>${q.length?(started?'Heute lernen':'Loslegen')+` · ${q.length} Karten<small>Fällige Wiederholungen zuerst, dann neue Karten. Dauert etwa ${Math.max(3,Math.round(q.length*.6))} Minuten.</small>`:'Für heute ist alles erledigt<small>Morgen sind die nächsten Karten fällig. Du kannst unten trotzdem eine Station üben.</small>'}</button>
-  ${!q.length&&unseen?`<div class="row2" style="grid-template-columns:1fr"><button class="sec" data-act="more">Noch nicht genug? ${Math.min(NEWMAX,unseen)} weitere neue Karten<small>Empfohlen sind ${NEWMAX} neue Karten pro Tag, damit die Wiederholungen machbar bleiben.</small></button></div>`:''}
-  <div class="row2"><button class="sec" data-act="exam">Prüfungssimulation<small>20 Zufallskarten aus allen Kapiteln</small></button><button class="sec" data-act="match" data-k="0">Paare finden<small>Begriffe zuordnen, gegen die Uhr</small></button></div>
+    return `<button class="card card--alive st appear" style="--c:${d.c}" data-act="station" data-k="${d.k}"><span class="n">${d.k}</span><span class="t">${d.t}<em>${n} Karten · ${d.s}</em><span class="bar">${seg}</span></span><span class="due ${due?'on':''}">${due?due+' fällig':'erledigt'}</span></button>`}).join('');
+  const mins=Math.max(3,Math.round(q.length*.6)),pct=Math.round(sitzt/main.length*100);
+  const say=!started?'Ich bin dein Lernbot. Zehn neue Karten pro Tag reichen, den Rest merke ich mir.':q.length?`${q.length===1?'Eine Karte wartet':q.length+' Karten warten'} auf dich. Das dauert etwa ${mins} Minuten.`:'Für heute hast du alles geschafft. Morgen geht es weiter.';
+  app.innerHTML=`<header class="hero">${botSvg()}<div><h1 class="glow-text">${greeting()}</h1><p class="speech">${say}</p></div></header>
+  <div class="board"><div class="card"><b>${q.length}</b><span>Heute dran</span></div><div class="card"><b>${streakNow()}</b><span>Tage Serie</span></div><div class="card"><svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/>${pct?`<circle class="arc" style="--p:${pct}" pathLength="100" cx="20" cy="20" r="17"/>`:''}</svg><b>${sitzt}</b><span>von ${main.length} sitzt</span></div></div>
+  <button class="btn--primary btn cta" data-act="today" ${q.length?'':'disabled'}>${q.length?(started?'Heute lernen':'Loslegen')+` · ${q.length} Karten<small>Fällige Wiederholungen zuerst, dann neue Karten. Dauert etwa ${mins} Minuten.</small>`:'Für heute ist alles erledigt<small>Morgen sind die nächsten Karten fällig. Du kannst unten trotzdem eine Station üben.</small>'}</button>
+  ${!q.length&&unseen?`<div class="row2" style="grid-template-columns:1fr"><button class="btn sec" data-act="more">Noch nicht genug? ${Math.min(NEWMAX,unseen)} weitere neue Karten<small>Empfohlen sind ${NEWMAX} neue Karten pro Tag, damit die Wiederholungen machbar bleiben.</small></button></div>`:''}
+  <div class="row2"><button class="btn sec" data-act="exam">Prüfungs&shy;simulation<small>20 Zufallskarten aus allen Kapiteln</small></button><button class="btn sec" data-act="match" data-k="0">Paare finden<small>Begriffe zuordnen, gegen die Uhr</small></button></div>
   <h2>Stationen</h2><p class="hint">Eine Station pro Vorlesung. Tippe darauf, um nur dieses Kapitel zu üben.</p>
   <div class="stations">${rows}</div>
   <div class="legend"><span class="l0">Neu</span><span class="l1">Grobform</span><span class="l2">Feinform</span><span>Sitzt</span></div>
-  <p class="foot">Die Stufen heissen wie die Lernstadien aus Kapitel 3: Eine Karte in «Grobform» kommt morgen wieder, in «Feinform» nach 3 Tagen, und was «sitzt», nach 7 und dann 14 Tagen. Der Lernstand wird nur in diesem Browser gespeichert.<br><a href="../lernskript/" style="color:inherit">Zum Lernskript</a> · <button data-act="askreset">Lernstand zurücksetzen</button><span id="confirm"></span></p>`;
+  <p class="foot">Die Stufen heissen wie die Lernstadien aus Kapitel 3: Eine Karte in «Grobform» kommt morgen wieder, in «Feinform» nach 3 Tagen, und was «sitzt», nach 7 und dann 14 Tagen. Der Lernstand wird nur in diesem Browser gespeichert.<br><button data-act="askreset">Lernstand zurücksetzen</button><span id="confirm"></span></p>`;
 }
 function station(k){
   V={view:'station',k};stopTimer();
   const d=DK[k],cs=CARDS.filter(c=>c.k===k),due=cs.filter(c=>isDue(c.id)).length;
   app.innerHTML=head(d.t,`Station ${k} · ${cs.length} Karten`,1)+
-  `<button class="cta" data-act="deck" data-k="${k}" style="background:${d.c};color:#fff">${due?`Fällige Karten lernen · ${due}`:'Alle Karten frei wiederholen'}<small>${due?'Bewertungen zählen für das Wiederholsystem.':'Hier ist nichts fällig. Freies Üben verschiebt keine Termine.'}</small></button>
-  <div class="row2">${due?`<button class="sec" data-act="free" data-k="${k}">Alle frei wiederholen<small>Ohne Termine zu verschieben</small></button>`:''}${PAIRS[k]?`<button class="sec" data-act="match" data-k="${k}">Paare finden<small>Begriffe dieser Station</small></button>`:''}</div>
-  <h2>Alle Fragen</h2><div class="stations">${cs.map(c=>`<div class="st" style="--c:${d.c};grid-template-columns:1fr auto"><span class="t" style="font-weight:500;font-size:15.5px">${c.q}</span><span class="due">${LV[lvl(c.id)]}</span></div>`).join('')}</div>`;
+  `<button class="btn--primary btn cta" data-act="deck" data-k="${k}" style="background:${d.c};color:#fff">${due?`Fällige Karten lernen · ${due}`:'Alle Karten frei wiederholen'}<small>${due?'Bewertungen zählen für das Wiederholsystem.':'Hier ist nichts fällig. Freies Üben verschiebt keine Termine.'}</small></button>
+  <div class="row2">${due?`<button class="btn sec" data-act="free" data-k="${k}">Alle frei wiederholen<small>Ohne Termine zu verschieben</small></button>`:''}${PAIRS[k]?`<button class="btn sec" data-act="match" data-k="${k}">Paare finden<small>Begriffe dieser Station</small></button>`:''}</div>
+  <h2>Alle Fragen</h2><div class="stations">${cs.map(c=>`<div class="card st q-row" style="--c:${d.c}"><span class="t">${c.q}</span><span class="due">${LV[lvl(c.id)]}</span></div>`).join('')}</div>`;
 }
 function start(mode,ids,k){
   sess={mode,k:k||0,queue:ids,i:0,flip:false,done:0,first:ids.length,res:{again:0,fast:0,ok:0},per:{},seen:{}};
@@ -398,9 +266,9 @@ function learn(animate){
   const left=sess.queue.length-sess.i;
   const title=exam?'Prüfungssimulation':sess.mode==='today'?'Heute lernen':d.t;
   let body;
-  if(!sess.flip) body=`<button class="card ${animate?'turn':''}" style="--c:${d.c}" data-act="flip" aria-label="Karte umdrehen"><span class="meta"><span>Station ${c.k} · ${c.tag}</span><span class="lv">${LV[lvl(c.id)]}</span></span><p class="q">${c.q}</p><span class="think">Sag die Antwort laut oder schreib sie kurz auf. Dreh die Karte erst dann um.</span></button>
+  if(!sess.flip) body=`<button class="card qa lit ${animate?'turn':''}" style="--c:${d.c}" data-act="flip" aria-label="Karte umdrehen"><span class="meta"><span>Station ${c.k} · ${c.tag}</span><span class="lv">${LV[lvl(c.id)]}</span></span><p class="q">${c.q}</p><span class="think">Sag die Antwort laut oder schreib sie kurz auf. Dreh die Karte erst dann um.</span></button>
     <div class="acts stick"><button class="flip" data-act="flip">Karte umdrehen</button></div><p class="keys">Leertaste dreht die Karte um</p>`;
-  else body=`<div class="card ${animate?'turn':''}" style="--c:${d.c}"><span class="meta"><span>Station ${c.k} · Antwort</span><span class="lv">${LV[lvl(c.id)]}</span></span><p class="qs">${c.q}</p><div class="a">${ans}</div>${c.m?`<div class="mn"><b>Merkhilfe</b>${c.m}</div>`:''}<span class="ref">Nachlesen im Skript: Abschnitt ${c.s}</span></div>`+
+  else body=`<div class="card qa ${animate?'turn':''}" style="--c:${d.c}"><span class="meta"><span>Station ${c.k} · Antwort</span><span class="lv">${LV[lvl(c.id)]}</span></span><p class="qs">${c.q}</p><div class="a">${ans}</div>${c.m?`<div class="mn"><b>Merkhilfe</b>${c.m}</div>`:''}<span class="ref">Nachlesen im Skript: Abschnitt ${c.s}</span></div>`+
     (exam?`<div class="acts two stick"><button class="again" data-act="rate" data-r="again">Nicht gewusst</button><button class="ok" data-act="rate" data-r="ok">Gewusst</button></div>`
          :`<div class="acts three stick"><button class="again" data-act="rate" data-r="again">Nochmal<small>kommt gleich wieder</small></button><button class="fast" data-act="rate" data-r="fast">Fast<small>morgen wieder</small></button><button class="ok" data-act="rate" data-r="ok">Sitzt<small>${sess.mode==='free'?'weiter':'später wieder'}</small></button></div>`)+
     `<p class="keys">Tasten 1, 2, 3 bewerten</p>`;
@@ -436,8 +304,8 @@ function result(){
     <div class="tally"><div><b style="color:var(--good)">${r.ok}</b><span>Sitzt</span></div><div><b style="color:var(--warn)">${r.fast}</b><span>Fast</span></div><div><b style="color:var(--bad)">${r.again}</b><span>Nochmal</span></div></div>
     <p style="margin:0">Serie: <b>${streakNow()} ${streakNow()===1?'Tag':'Tage'}</b> in Folge gelernt.</p>`;
   }
-  app.innerHTML=head(exam?'Auswertung':'Fertig','Ergebnis dieser Runde',1)+`<div class="res">${extra}</div>
-  <div class="row2"><button class="sec" data-act="home">Zur Übersicht<small>Stationen und Fortschritt</small></button><button class="sec" data-act="match" data-k="${sess.k||0}">Zur Auflockerung<small>Eine Runde Paare finden</small></button></div>`;
+  app.innerHTML=head(exam?'Auswertung':'Fertig','Ergebnis dieser Runde',1)+`<div class="card res">${extra}</div>
+  <div class="row2"><button class="btn sec" data-act="home">Zur Übersicht<small>Stationen und Fortschritt</small></button><button class="btn sec" data-act="match" data-k="${sess.k||0}">Zur Auflockerung<small>Eine Runde Paare finden</small></button></div>`;
   window.scrollTo(0,0);
 }
 
@@ -455,7 +323,7 @@ function drawMatch(bad){
   const tile=(x,side)=>`<button class="tile ${side==='t'?'term':''} ${g.done[x.i]?'done':''} ${g.sel&&g.sel.side===side&&g.sel.i===x.i?'sel':''} ${bad&&bad[side]===x.i?'no':''}" data-act="pick" data-side="${side}" data-i="${x.i}" ${g.done[x.i]?'disabled':''}>${side==='t'?x.t:x.d}</button>`;
   const n=Object.keys(g.done).length;
   app.innerHTML=head('Paare finden',g.k?DK[g.k].t:'Gemischt aus allen Stationen',1)+
-   (g.over?`<div class="res"><h3>${secs} Sekunden</h3><p>${g.err?g.err+(g.err===1?' Fehlgriff':' Fehlgriffe')+'.':'Ohne Fehlgriff.'} ${best&&best===g.ms?'Das ist deine neue Bestzeit.':best?'Bestzeit: '+(best/1000).toFixed(1)+' Sekunden.':''}</p><div class="acts two"><button class="flip" data-act="match" data-k="${g.k}">Neue Runde</button><button class="ok" data-act="home">Zur Übersicht</button></div></div>`
+   (g.over?`<div class="card res"><h3>${secs} Sekunden</h3><p>${g.err?g.err+(g.err===1?' Fehlgriff':' Fehlgriffe')+'.':'Ohne Fehlgriff.'} ${best&&best===g.ms?'Das ist deine neue Bestzeit.':best?'Bestzeit: '+(best/1000).toFixed(1)+' Sekunden.':''}</p><div class="acts two"><button class="flip" data-act="match" data-k="${g.k}">Neue Runde</button><button class="ok" data-act="home">Zur Übersicht</button></div></div>`
           :`<div class="mhead"><span>${n} von 6 Paaren · ${g.err} ${g.err===1?'Fehlgriff':'Fehlgriffe'}</span><b id="clock">${secs}</b></div><p class="hint">Tippe links einen Begriff an und rechts die passende Beschreibung. Die Uhr startet beim ersten Tippen.</p>`)+
    `<div class="pairs"><div class="col">${g.left.map(x=>tile(x,'t')).join('')}</div><div class="col">${g.right.map(x=>tile(x,'d')).join('')}</div></div>`;
 }
@@ -475,7 +343,6 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act,k=+b.dataset.k||0;
   if(a==='home')home();
-  else if(a==='theme')toggleTheme();
   else if(a==='station')station(k);
   else if(a==='today'||a==='more'){const q=todayQueue(a==='more');if(q.length)start('today',q)}
   else if(a==='deck'){const cs=CARDS.filter(c=>c.k===k),due=cs.filter(c=>isDue(c.id));

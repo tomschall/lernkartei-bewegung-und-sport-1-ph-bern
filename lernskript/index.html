@@ -157,20 +157,7 @@ th .plus { background: transparent; }
 .cover { margin: 0; height: 297mm; padding: 30mm 24mm 22mm; }
 .toc a.e { color: inherit; }
 
-@media screen {
-  html { background: #e2e8f0; }
-  body { max-width: 860px; margin: 0 auto; background: #fff; padding: 0 22px 40px; box-shadow: 0 0 24px rgba(15,23,42,.12); }
-  .cover { margin: 0 -22px; height: auto; min-height: 70vh; padding: 48px 28px 32px; gap: 40px; }
-  section { padding-top: 34px; margin-top: 34px; border-top: 6px solid var(--t); }
-  section.nobreak { border-top: none; }
-  .toc a.e { text-decoration: none; }
-  table { display: block; overflow-x: auto; }
-  .chh > div:last-child { min-width: 0; }
-  h1, h2, h3 { overflow-wrap: anywhere; hyphens: auto; }
-}
 @media screen and (max-width: 700px) {
-  body { zoom: 1.1; padding: 0 14px 30px; }
-  .cover { margin: 0 -14px; padding: 36px 18px 24px; }
   .cover h1 { font-size: 34pt; }
   .g2, .g3, .legend { grid-template-columns: 1fr; }
   .g4, .g5, .g6 { grid-template-columns: 1fr 1fr; }
@@ -185,16 +172,7 @@ th .plus { background: transparent; }
   .tl { margin-left: 8pt; } .tl .yr { position: static; display: block; text-align: left; width: auto; }
   .bars .r { grid-template-columns: 84pt 1fr; } .bars .r .b { max-width: 55%; }
 }
-
-/* Navigation nur am Bildschirm, nicht im Druck */
-.webnav { display: none; }
-@media screen {
-  html { scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
-  .webnav { display: flex; justify-content: space-between; gap: 8px; position: sticky; top: 0; z-index: 10; margin: 0 -22px; padding: 6px 14px; background: #0f172a; font-size: 15px; font-weight: 600; }
-  .webnav a { color: #fff; padding: 9px 8px; }
-}
-@media screen and (max-width: 700px) { .webnav { margin: 0 -14px; padding: 4px 8px; } }
-</style></head><body><nav class="webnav"><a href="../">‹ Start</a><a href="#inhalt">Inhalt</a><a href="../lernkartei/">Lernkartei ›</a></nav><div class="cover">
+</style><link rel="stylesheet" href="../design/look.css" media="screen"><link rel="stylesheet" href="skript.css" media="screen"><style media="print">.toolbar,.to-toc{display:none}</style><script src="../design/look.js"></script></head><body class="skript"><nav class="toolbar"><a class="brand" href="../" aria-label="Startseite"><i data-bot></i><span>Bewegung und Sport 1</span></a><div class="segments"><a href="../lernkartei/">Kartei</a><a href="../lernskript/" aria-current="page">Skript</a></div></nav><a class="to-toc" href="#inhalt">Inhalt</a><div class="cover">
   <div>
     <div class="tag">PHBern · IPS · Bewegung und Sport 1</div>
     <h1>Das <span>Aha</span>-Lernskript</h1>

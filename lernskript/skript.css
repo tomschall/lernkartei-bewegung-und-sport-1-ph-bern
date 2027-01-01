@@ -1,0 +1,36 @@
+/* Bildschirm-Ansicht des Skripts. Das Papier bleibt hell, die Umgebung folgt der Farbwelt. Der Druck ist davon unberührt. */
+html{scroll-padding-top:78px;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+svg text{font-family:Inter,system-ui,sans-serif}
+body.skript{min-height:100vh}
+body.skript>section,body.skript>.cover{max-width:880px;margin:0 auto 22px;border:1px solid rgb(255 255 255/.5);border-radius:26px;box-shadow:0 20px 50px -24px rgb(0 0 0/.45),0 0 34px -6px color-mix(in oklab,var(--glow) 70%,transparent)}
+body.skript>section{padding:28px 32px;background:#fffefd;color-scheme:light;overflow-wrap:break-word}
+body.skript>.cover{height:auto;margin-top:26px;padding:52px 40px 32px;gap:44px;border-color:rgb(255 255 255/.14);background:radial-gradient(36rem 20rem at 100% 0,color-mix(in oklab,var(--bright) 42%,transparent),transparent),radial-gradient(30rem 18rem at 0 100%,color-mix(in oklab,var(--bright-2) 26%,transparent),transparent),oklch(.235 min(.07,var(--chr)) var(--ground))}
+.cover .tag,.cover h1 span{color:var(--bright)}
+.cover .sub,.cover .foot{color:#dcd6e4}
+.chh{align-items:center;margin:-28px -32px 20px;padding:22px 32px;border:0;border-radius:25px 25px 0 0;background:linear-gradient(100deg,var(--t),color-mix(in oklab,var(--c) 24%,var(--t)))}
+.chh .num{width:72px;height:72px;border-radius:22px;font-size:38px;box-shadow:0 8px 22px -6px var(--c)}
+.chh>div:last-child{min-width:0}
+.box,.card,.flow .st,.pyr .lv{border-radius:16px}
+.box{padding:13px 16px 7px;border-left:0}
+.box.check{border:1.5px dashed var(--c)}
+.gist{background:linear-gradient(120deg,var(--c),color-mix(in oklab,var(--c) 78%,#000));box-shadow:0 12px 28px -14px var(--c)}
+.lab{border-radius:99px;padding:3px 10px;letter-spacing:.02em;text-transform:none;font-size:12px}
+.card{padding:12px 14px 7px}
+h2 .n{border-radius:99px;padding:2px 9px}
+table{display:block;overflow-x:auto;border-radius:14px}
+h1,h2,h3{overflow-wrap:anywhere;hyphens:auto}
+.toc{columns:2;column-gap:12px}
+.toc a.e{align-items:center;gap:11px;margin-bottom:8px;padding:10px 12px;border:1px solid #e8e3ea;border-radius:16px;background:#fff;transition:transform .2s,box-shadow .2s}
+.toc .e .tn{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:12px;font-size:15px}
+@media (hover:hover){.toc a.e:hover{transform:translateY(-2px);box-shadow:0 8px 22px -10px var(--bright-2)}}
+.to-toc{position:fixed;right:16px;bottom:16px;z-index:10;padding:13px 18px;border-radius:99px;background:linear-gradient(110deg,var(--bright),var(--bright-2));color:var(--on-bright);font:700 15px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 26px -6px rgb(0 0 0/.5)}
+@media (max-width:920px){body.skript>section,body.skript>.cover{margin-inline:12px}}
+@media (max-width:700px){
+ body.skript>section,body.skript>.cover{zoom:1.1;margin:0 8px 14px;border-radius:20px}
+ body.skript>section{padding:20px 15px}
+ body.skript>.cover{margin-top:14px;padding:34px 20px 24px}
+ .chh{margin:-20px -15px 16px;padding:16px 15px;border-radius:19px 19px 0 0}
+ .chh .num{width:52px;height:52px;border-radius:16px;font-size:28px}
+ .chh h1{font-size:22px}
+ .toc{columns:1}
+}
