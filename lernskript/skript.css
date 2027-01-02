@@ -33,4 +33,11 @@ h1,h2,h3{overflow-wrap:anywhere;hyphens:auto}
  .chh .num{width:52px;height:52px;border-radius:16px;font-size:28px}
  .chh h1{font-size:22px}
  .toc{columns:1}
+ /* Breite Tabellen als Blöcke untereinander statt seitlich abgeschnitten */
+ .stapel tbody,.stapel tr,.stapel td{display:block}
+ .stapel tr:first-child{display:none}
+ .stapel tr{padding:10px 12px;border-bottom:1px solid #e2e8f0}
+ .stapel tr:nth-child(even){background:var(--t)}
+ .stapel td,.stapel tr:nth-child(even) td{padding:0 0 4px;border:0;background:none}
+ .stapel td:nth-child(2)::before{content:'Bei Martin: ';color:#64748b}
 }
